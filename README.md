@@ -1,73 +1,98 @@
-# React + TypeScript + Vite
+# Image Table Extracter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Chrome extension that allows you to easily extract images and tables from any web page and download them as organized ZIP files.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Extract Images**: Scan any webpage and download all images as a ZIP file
+- **Extract Tables**: Convert HTML tables to CSV format and download as a ZIP file
+- **Smart Naming**: Automatically generates meaningful filenames based on the webpage domain
+- **One-Click Download**: Simple popup interface with two action buttons
+- **Cross-Origin Support**: Works on any website with proper permissions
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### From Chrome Web Store (Coming Soon)
 
-## Expanding the ESLint configuration
+1. Visit the Chrome Web Store
+2. Search for "Image Table Extracter"
+3. Click "Add to Chrome"
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Manual Installation (Developer Mode)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Download or clone this repository
+2. Run `npm install` to install dependencies
+3. Run `npm run build` to build the extension
+4. Open Chrome and go to `chrome://extensions/`
+5. Enable "Developer mode" in the top right
+6. Click "Load unpacked" and select the `dist` folder
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Usage
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Navigate to any webpage containing images or tables
+2. Click the extension icon in your browser toolbar
+3. Choose "Download Images (.zip)" to extract all images from the page
+4. Choose "Download Tables (.zip)" to extract all tables as CSV files
+5. The ZIP file will be automatically downloaded with a filename based on the domain
+
+## Development
+
+### Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+
+### Setup
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd image-table-extracter
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── App.tsx          # Main popup component
+├── content.ts       # Content script for webpage interaction
+├── main.tsx         # React entry point
+├── index.css        # Global styles
+└── assets/          # Static assets
+
+public/
+├── manifest.json    # Chrome extension manifest
+└── vite.svg        # Vite logo
+
+vite.config.ts       # Vite configuration
+tsconfig.json        # TypeScript configuration
+```
+
+## Technologies Used
+
+- **React 19** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool and dev server
+- **Tailwind CSS** - Styling
+- **JSZip** - ZIP file generation
+- **Chrome Extension API** - Browser integration
+
+## Permissions
+
+The extension requires the following permissions:
+
+- `activeTab` - To access the current tab's content
+- `storage` - To store extension settings
+- `downloads` - To initiate file downloads
