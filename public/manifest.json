@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Content Downloader",
+  "version": "1.0",
+  "permissions": ["activeTab", "scripting", "downloads"],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Downloader"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
